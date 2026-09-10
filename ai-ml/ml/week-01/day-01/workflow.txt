@@ -1,0 +1,52 @@
+1. Understand the dataset
+   ├── number of observations
+   ├── number of features
+   ├── data types
+   ├── target variable
+   └── dataset documentation
+
+2. Check data quality
+   ├── missing values
+   ├── basic statistics
+   └── suspicious values / distributions
+
+3. Perform EDA
+   ├── understand feature meanings
+   ├── investigate feature ↔ target relationships
+   ├── visualize important relationships
+   └── form hypotheses
+
+4. Separate features and target
+   X → input features
+   y → target
+
+5. Split data
+   ├── training
+   └── test
+
+6. Establish a baseline
+   → gives us a benchmark
+
+7. Train a model
+   → use training data
+
+8. Validate / tune
+   → choose model / hyperparameters
+   → use validation or cross-validation
+
+9. Final evaluation
+   → evaluate the selected model on the untouched test set
+
+10. Analyze results
+    ├── MSE
+    ├── RMSE
+    ├── R²
+    └── train vs validation/test performance
+
+11. Improve if necessary
+    ├── feature engineering
+    ├── model selection
+    ├── hyperparameter tuning
+    └── regularization, etc.
+
+12. Summarize findings
