@@ -2,28 +2,65 @@ package com.amit.rest.controller;
 
 import java.util.List;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PatchMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.amit.rest.model.Product;
+import com.amit.rest.dto.ProductPatchRequest;
+import com.amit.rest.dto.ProductRequest;
+import com.amit.rest.dto.ProductResponse;
+import com.amit.rest.service.ProductService;
+
+import jakarta.validation.Valid;
 
 @RestController
 public class ProductController {
     
+    private final ProductService productService;
+
+    public ProductController(ProductService productService) {
+        this.productService = productService;
+    }
+
     @GetMapping("/products")
-    public List<Product> getProducts() {
-        return List.of(
-            new Product(1, "Laptop"),
-            new Product(2, "Mobile"),
-            new Product(3, "Tablet")
-        );
+    public ResponseEntity<List<ProductResponse>> getProducts() {
+        return ResponseEntity.ok(productService.getProductResponse());
     }
 
     @GetMapping("/products/{id}")
-    public Product getProductById(@PathVariable int id) {
-        // In a real application, you would fetch the product from a database or service
-        // Here, we are returning a dummy product for demonstration purposes
-        return new Product(id, "Mobile");
+    public ResponseEntity<ProductResponse> getProductById(@PathVariable int id) {
+        ProductResponse response = productService.getProductResponseById(id);
+        return ResponseEntity.ok(response);
+    }
+
+    @PostMapping("/products")
+    public ResponseEntity<ProductResponse> createProduct(@Valid @RequestBody ProductRequest request) {
+        ProductResponse response = productService.createProduct(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
+    }
+
+    @PutMapping("/products/{id}")
+    public ResponseEntity<ProductResponse> updateProduct(@PathVariable int id, @Valid @RequestBody ProductRequest request) {
+        ProductResponse response = productService.updateProduct(id, request);
+        return ResponseEntity.ok(response); 
+    }
+
+    @PatchMapping("/products/{id}")
+    public ResponseEntity<ProductResponse> patchProduct(@PathVariable int id, @Valid @RequestBody ProductPatchRequest request) {
+        ProductResponse existingProduct = productService.patchProduct(id, request);
+        return ResponseEntity.ok(existingProduct); 
+    }
+
+    @DeleteMapping("/products/{id}") 
+    public ResponseEntity<Void> deleteProduct(@PathVariable int id) {
+        productService.deleteProduct(id);
+        return ResponseEntity.noContent().build();
     }
 }
