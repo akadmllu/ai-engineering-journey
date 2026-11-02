@@ -3,6 +3,12 @@ __pycache__/
 *.py[cod]
 *.pyo
 
+# Python testing and tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
 # Jupyter
 .ipynb_checkpoints/
 
@@ -33,3 +39,11 @@ anaconda_projects/db/
 
 # Logs
 *.log
+
+# Node.js / Frontend
+node_modules/
+dist/
+coverage/
+
+# Build artifacts
+build/
