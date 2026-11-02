@@ -1,0 +1,160 @@
+Whats the Purpose of Java 8?
+1. Concise and minimal code
+2. Functional Programming
+3. Parallel Programming & utilize multicore
+
+What are the Features of Java 8
+1. Lambda Expression
+	Lambda expression are similar to methods, but they do not need a name and they can be implemented right in the body of a method.
+	Lambda expression is an anonymous functions i.e. not having name, return type & modifer.
+	Example of Lambda expression is::
+	(x,y) -> x+y
+2. Stream API
+	Java Stream API for bulk data operations on Collections.
+3. Date and Time API
+	Under the package java.time
+	Java 8 offers a new date-time API.
+4. Base64 Encode & Decode
+	For Base64 encoding, Java 8 has built-in encode and decode functions.
+	The Base64 encoding class is in java.util.Base64
+5. Method reference and constructor reference
+	:: operator
+6. Functional Interface.
+	A Functional Interface is an interface that has exactly one abstract method.
+	To designate an interface as Functional Interface, we don't need to use the @FunctionalInterface annotation
+7. Default & Static methods in interfaces
+8. Optional Class, Java IO & Collection API Improvements
+
+Lambda Expression
+	Lambda expression is an anonymous functions i.e. not having name, return type & modifer.
+	Steps to make any function lambda expression
+		1. Remove modifer
+		2. Remove return type
+		3. Remove method name
+		4. Place arrow
+		5. If body has only one statement then remove curly braces i.e {}
+		6. Use type inference, compiler guess the situation or context.
+		7. No return keyword.
+		8. In only one parameter then remove small brackets. i.e ()
+	
+	private void sayHello() {
+		System.out.println("Hello World");
+	}
+	
+	Above code can be writtened using Lambda Expression as below
+	
+	() -> System.out.println("Hello World");
+	
+	private void add(int a, int b){
+		System.out.println(a + b);
+	}
+	
+	Above code can be writtened using Lambda Expression as below
+	
+	(a, b) -> System.out.println(a+b);
+	
+	private int getStringLength(String str){ {
+		return str.length();
+	}
+	
+	Above code can be writtened using Lambda Expression as below
+	
+	str -> str.length();
+	
+	Benefits of Lambda Expression
+		1. To enable funcation programming in Java.
+		2. To make code more readiable , maintainable and concise code
+		3. To enable parallel processing
+		4. JAR file size reduction
+		5. Elimination of shadow variables.
+		
+Functional Interface
+	Interface having exactly Single Abstract Method (SAM) but can have any number of defaults and static methods.
+	We can invoke lambda expression by using functional interface.
+	What is the advantage of @FunctionalInterface annotation?
+		It restricts the interface to be a Funcation Interface. So if people have already used some lambda expression and some new team member added another abstract method in the interface all lambda expression will have erros.
+		
+Default method inside Interface
+	Until 1.7 only public abstract methods were allowed.
+	Similarly public static final variable were allowed.
+	Since java 8 we can have concreate methods as well inside interface.
+	
+	e.g:
+	interface Parent {
+		default void sayHello() {
+			System.out.println("hello");
+		}
+	}
+	
+Static methods inside Interface
+	Static methods in Interface are those methods, which are defined in the interface with keyword static.
+	Static methods contain the complete definition of the function.
+	Cannot be overridden or changed in the implementation class
+	
+	e.g:
+	interface Parent {
+		static void sayHello() {
+			System.out.println("hello");
+		}
+	}
+	
+Predicate, Function, Consumer, Supplier
+
+	public class Main {
+		public static void main(String args[]) {
+			Predicate<Integer> predicate = x -> x %2 == 0;
+			Funcation<Integer,Integer> function = x -> x * x;
+			Consumer<Integer> consumer = x -> System.out.println(x);
+			Supplier<Integer> supplier = () -> 100;
+			
+			if(predicate.test(supplier.get()) {
+				consumer.accept(funcation.apply(supplier.get()));
+		}
+	}
+	
+Stream API
+	1. Stream provides declarative and functional approach
+	2. Advantages of using stream.
+		a. Readability
+			Stream provides a more readable and expressive way to perform operations on Collections. The syntax is concise and easy to understand, making it easier for other developers to read and maintain your code.
+		b. Flexibility
+			Stream allow you to perform a variety of operations on collections, such as filtering, mapping and reducing without having to write multiple loops or methods. This can save time and make you're code more flexible.
+		c. Parallelism
+			Stream can be processed in parallel, which can provide a significant performance boost for large collections. With a for loop, you would have to write you're own multi-threaded code to achieve parallelism.
+		d. Encapsulation
+			Stream encourage encapsulation, as you can perform a series of operations on a collection without modifying the original data. This can help prevent bugs and improve code reliability.
+	3. How to create a stream
+		a. If you have list then use list.stream() method.
+		b. If you have a array then use Arrays.stream(array) method.
+		c. If you want to directly create stream then use Stream.of() method. e.g. Stream.of(1,2,3)
+		d. If you want to directly create stream of some sequence then use Stream.iterate() method. e.g. for create stream of 0-100 numbers : Stream.iterate(0, n -> n+1).limit(100
+		e. If you want to generate stream directly use Stream.generate() method. e.g. create stream of 5 hello string : Stream.generate(() -> "hello").limit(5)
+		f. If you want to create a parallel stream then use parallelStream() method. e.g. list.parallelStream();
+	4. Operations on stream
+		a. filter
+		b. map
+		c. distinct
+		d. sorted
+		e. limit
+		f. skip
+		g. collect
+		h. limit
+		i. peek
+		j. max
+		k. min
+		l. count
+		
+Date and Time API
+	1. Issues with legacy Date and Calendar classes.
+		a. Mutable
+		b. Confusing
+		c. Limited functionality / Zone
+	2. Classes introduced in new Date and Time.
+		a. LocalDate : Represents a date without a time zone.
+		b. LocalTime : Represents a time without a date or time zone.
+		c. LocalDateTime : Represents a date and time without a time zone.
+		d. ZoneDateTime : Represents a date and time with a time zone.
+		e. Instant : Represents an instantaneous point of the timeline, typically used for machine timestamps.
+		f. Period : Represents a period of time between two dates.
+		g. Duration : Represents a duration of time between two points in time. 
+		h. DateTimeFormatter : Formats and parses dates and time.

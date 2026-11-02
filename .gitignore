@@ -13,6 +13,8 @@ env/
 
 # Secrets / environment variables
 .env
+.env.*
+!.env.example
 
 # IDE
 .vscode/
@@ -22,5 +24,12 @@ env/
 .DS_Store
 Thumbs.db
 
-# Maven
+# Java / Maven
 target/
+*.class
+
+# Anaconda local metadata
+anaconda_projects/db/
+
+# Logs
+*.log
