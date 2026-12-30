@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Images</title>
+</head>
+
+<body>
+    <h1>Employee Profile</h1>
+
+    <img src="assets/employee-800.jpeg" 
+        alt="Ramesh, Software Engineer" 
+        srcset="
+            assets/employee-400.jpeg 400w,
+            assets/employee-800.jpeg 800w,
+            assets/employee-1200.jpeg 1200w,
+        "
+        sizes="25vw"
+    >
+
+    <picture>
+        <source
+            media="(max-width: 600px)"
+            srcset="assets/employee-mobile.jpeg">
+
+        <source
+            media="(min-width: 601px)"
+            srcset="assets/employee-desktop.jpeg">
+
+        <img src="assets/employee-desktop.jpeg" alt="Ramesh, Software Engineer">
+    </picture>
+</body>
+
+</html>

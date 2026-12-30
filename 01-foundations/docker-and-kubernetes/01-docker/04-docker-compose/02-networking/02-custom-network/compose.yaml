@@ -1,0 +1,12 @@
+name: compose-custom-network
+services:
+  web:
+    image: nginx:latest
+    networks: [app-network]
+  client:
+    image: curlimages/curl:latest
+    command: ["sh", "-c", "sleep 3600"]
+    networks: [app-network]
+networks:
+  app-network:
+    driver: bridge

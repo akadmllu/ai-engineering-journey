@@ -1,0 +1,10 @@
+services:
+  app:
+    image: alpine
+    command: ["sh", "-c", "cat /run/secrets/db_password && sleep 3600"]
+    secrets:
+      - db_password
+
+secrets:
+  db_password:
+    external: true

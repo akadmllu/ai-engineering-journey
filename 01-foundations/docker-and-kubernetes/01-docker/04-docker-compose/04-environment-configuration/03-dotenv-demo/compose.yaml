@@ -1,0 +1,8 @@
+name: dotenv-demo
+services:
+  app:
+    image: alpine
+    environment:
+      APP_VERSION: ${APP_VERSION}
+      DB_HOST: ${DB_HOST}
+    command: sh -c "env && sleep 3600"

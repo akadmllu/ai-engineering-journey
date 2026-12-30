@@ -1,0 +1,11 @@
+name: compose-secrets-demo
+
+services:
+  app:
+    build: ./app
+    secrets:
+      - db_password
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt

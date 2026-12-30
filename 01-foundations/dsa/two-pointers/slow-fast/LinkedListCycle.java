@@ -37,9 +37,8 @@ public class LinkedListCycle {
 
         int i = 1;
         while (i < values.length) {
-            current.next = new ListNode(values[i]);
+            current.next = new ListNode(values[i++]);
             current = current.next;
-            i++;
         }
 
         return head;

@@ -1,0 +1,8 @@
+name: required-variable-demo
+
+services:
+  app:
+    image: alpine
+    environment:
+      DB_HOST: ${DB_HOST:?DB_HOST is required}
+    command: sh -c "echo DB_HOST=$DB_HOST && sleep 3600"

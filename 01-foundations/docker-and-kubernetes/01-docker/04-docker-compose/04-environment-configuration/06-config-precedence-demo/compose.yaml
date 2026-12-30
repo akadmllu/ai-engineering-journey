@@ -1,0 +1,9 @@
+name: config-precedence-demo
+
+services:
+  app:
+    build: ./app
+    env_file:
+      - app.env
+    environment:
+      APP_ENV: compose

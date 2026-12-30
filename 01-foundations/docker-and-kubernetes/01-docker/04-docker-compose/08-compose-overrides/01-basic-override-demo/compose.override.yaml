@@ -1,0 +1,7 @@
+services:
+  app:
+    environment:
+      APP_ENV: development
+      LOG_LEVEL: DEBUG
+    ports:
+      - "9090:90"

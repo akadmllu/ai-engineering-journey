@@ -1,0 +1,10 @@
+name: optional-env-file-demo
+
+services:
+  app:
+    build: ./app
+    env_file:
+      - path: app.env
+        required: true
+      - path: app.local.env
+        required: false

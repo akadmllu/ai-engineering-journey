@@ -1,0 +1,8 @@
+name: environment-demo
+
+services:
+  app:
+    build: ./app
+    environment:
+      APP_ENV: development
+      DB_HOST: mysql

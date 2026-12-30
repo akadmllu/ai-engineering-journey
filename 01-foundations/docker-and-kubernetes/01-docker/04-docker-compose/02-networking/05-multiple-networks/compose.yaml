@@ -1,0 +1,18 @@
+name: compose-multiple-networks
+services:
+  frontend:
+    image: nginx:latest
+    networks: [frontend-network]
+  api:
+    image: alpine:latest
+    command: ["sh", "-c", "sleep 3600"]
+    networks: [frontend-network, backend-network]
+  database:
+    image: alpine:latest
+    command: ["sh", "-c", "sleep 3600"]
+    networks: [backend-network]
+networks:
+  frontend-network:
+    driver: bridge
+  backend-network:
+    driver: bridge

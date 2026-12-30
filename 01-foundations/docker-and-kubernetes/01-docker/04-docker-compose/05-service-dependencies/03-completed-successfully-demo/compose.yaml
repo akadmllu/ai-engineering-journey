@@ -1,0 +1,11 @@
+name: completed-successfully-demo
+services:
+  app:
+    image: alpine
+    command: ["sh", "-c", "echo Application started; sleep 3600"]
+    depends_on:
+      initialization:
+        condition: service_completed_successfully
+  initialization:
+    image: alpine
+    command: ["sh", "-c", "echo Initialization started; sleep 5; echo Initialization completed"]

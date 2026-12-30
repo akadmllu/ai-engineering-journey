@@ -1,0 +1,8 @@
+name: multiple-env-file-demo
+
+services:
+  app:
+    build: ./app
+    env_file:
+      - app.override.env
+      - app.env

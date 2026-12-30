@@ -1,0 +1,9 @@
+name: raw-env-file-demo
+
+services:
+  app:
+    image: alpine
+    env_file:
+      - path: app-raw.env
+        format: raw
+    command: ["sh", "-c", "env | sort && sleep 3600"]

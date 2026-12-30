@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+</head>
+
+<body>
+    <header>
+        <h1>Employee Management</h1>
+    </header>
+    <main>
+        <section>
+            <button type="button">View Employee</button>
+            <button type="button">Add Employee</button>
+            <button type="button">Delete Employee</button>
+        </section>
+        
+        <form action="/employee" method="post">
+            <label for="name">Employee Name: </label>
+            <input type="text" name="name" id="name" value="Amit">
+            <br>
+            <label for="department">Department: </label>
+            <input type="text" name="department" id="department" placeholder="Enter Department">
+            <br>
+            <button type="submit">Submit</button>
+            <button type="reset">Reset</button>
+            <input type="button" value="Hello">
+        </form>
+    </main>
+</body>
+
+</html>

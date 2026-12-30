@@ -1,0 +1,15 @@
+name: shared-volume-demo
+services:
+  writer:
+    image: alpine
+    command: sh -c "echo 'Hello from Writer' > /shared/message.txt && sleep 3600"
+    volumes:
+      - shared-data:/shared
+  reader:
+    image: alpine
+    command: sleep 3600
+    volumes:
+      - shared-data:/shared
+
+volumes:
+  shared-data:

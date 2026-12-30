@@ -1,0 +1,19 @@
+name: health-condition-demo
+
+services:
+  app:
+    image: alpine
+    command: ["sh", "-c", "echo App Started; sleep 3600"]
+    depends_on:
+      database:
+        condition: service_healthy
+  
+  database:
+    image: alpine
+    command: ["sh", "-c", "echo Database initialization; sleep 15; touch /tmp/db-ready; echo Database ready; sleep 3600"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /tmp/db-ready"]
+      interval: 2s
+      timeout: 1s
+      retries: 10
+      start_period: 2s

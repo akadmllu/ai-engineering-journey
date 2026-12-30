@@ -1,0 +1,8 @@
+name: nginx-demo
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: my-nginx-compose
+    ports:
+      - "8080:80"

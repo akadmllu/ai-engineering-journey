@@ -1,0 +1,7 @@
+name: compose-default-network
+services:
+  web:
+    image: nginx:latest
+  client:
+    image: curlimages/curl:latest
+    command: ["sh", "-c", "sleep 3600"]

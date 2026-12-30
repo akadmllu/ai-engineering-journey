@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Registration</title>
+</head>
+
+<body>
+    <header>
+        <h1>Employee Registration</h1>
+    </header>
+
+    <nav aria-label="Main navigation">
+        <a href="home.html" target="_blank" rel="noopener">Home</a>
+        <a href="employee.html" target="_blank" rel="noopener">Employees</a>
+    </nav>
+
+    <main>
+        <br>
+
+        <label for="theme-color">Preferred Dashboard Color:</label>
+        <input type="color" name="theme-color" id="theme-color" value="#3366ff">
+
+        <br><br>
+
+        <form action="/employees" method="post" enctype="multipart/form-data" autocomplete="on" target="_self">
+            <fieldset class="form-container">
+                <legend>Employee Registration</legend>
+
+                <label for="name">Employee Name:</label>
+                <input type="text" id="name" name="name" required autocomplete="name">
+
+                <br><br>
+
+                <label for="email">Email:</label>
+                <input type="email" name="email" id="email" required autocomplete="email">
+
+                <br><br>
+
+                <label for="phone">Phone:</label>
+                <input type="tel" name="phone" id="phone" autocomplete="tel">
+
+                <br><br>
+
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" required autocomplete="new-password">
+
+                <br><br>
+
+                <label for="joining-date">Date of Joining:</label>
+                <input type="date" name="joining-date" id="joining-date">
+
+                <br><br>
+
+                <label for="experience">Experience:</label>
+                <input type="number" name="experience" id="experience" min="0" max="25" step="0.1">
+
+                <br><br>
+
+                <label for="public-profile">Public Profile:</label>
+                <input type="url" name="public-profile" id="public-profile">
+
+                <br><br>
+
+                <label for="profile-picture">Profile Picture:</label>
+                <input type="file" name="profile-picture" id="profile-picture" accept="image/jpeg,image/png,image/webp">
+
+                <input type="hidden" name="registrationSource" value="employee-portal">
+
+                <br><br>
+
+                <fieldset>
+                    <legend>Gender</legend>
+
+                    <input type="radio" name="gender" id="male" value="male">
+                    <label for="male">Male</label>
+
+                    <input type="radio" name="gender" id="female" value="female">
+                    <label for="female">Female</label>
+                </fieldset>
+
+                <br><br>
+
+                <fieldset>
+                    <legend>Skills</legend>
+
+                    <input type="checkbox" name="skills" id="java" value="java">
+                    <label for="java">Java</label>
+
+                    <input type="checkbox" name="skills" id="html" value="html">
+                    <label for="html">HTML</label>
+
+                    <input type="checkbox" name="skills" id="ai" value="ai">
+                    <label for="ai">AI</label>
+                </fieldset>
+
+                <br><br>
+
+                <label for="department">Department:</label>
+                <select name="department" id="department" required>
+                    <option value="" disabled selected>-- Select Department --</option>
+
+                    <optgroup label="Technical">
+                        <option value="engineering">Engineering</option>
+                        <option value="quality-assurance">Quality Assurance</option>
+                        <option value="infrastructure">Infrastructure</option>
+                    </optgroup>
+
+                    <optgroup label="Non-Technical">
+                        <option value="human-resources">Human Resources</option>
+                        <option value="finance">Finance</option>
+                        <option value="operation">Operations</option>
+                    </optgroup>
+                </select>
+
+                <br><br>
+
+                <label for="certifications">Employee Certifications:</label>
+                <select name="certifications" id="certifications" multiple>
+                    <option value="aws">AWS</option>
+                    <option value="azure">Azure</option>
+                    <option value="google-cloud">Google Cloud</option>
+                    <option value="oracle">Oracle</option>
+                    <option value="kubernetes">Kubernetes</option>
+                </select>
+
+                <br><br>
+
+                <label for="about">About Employee:</label>
+                <textarea name="about" id="about" rows="4" cols="40" maxlength="500"
+                    placeholder="Tell us about the employee"></textarea>
+
+                <br><br>
+
+                <label for="satisfaction">Employee Satisfaction:</label>
+                <input type="range" name="satisfaction" id="satisfaction" min="1" max="10" step="1" value="5">
+
+                <br><br>
+
+                <button type="reset">Reset</button>
+                <button type="submit" 
+                    formaction="/employees/draft" 
+                    formnovalidate>Save Draft</button>
+                <button type="submit" 
+                    formaction="/employees/preview" 
+                    formnovalidate formtarget="_blank">Preview Registration</button>
+                <button type="submit">Register</button>
+
+            </fieldset>
+        </form>
+
+        <br><br>
+
+        <fieldset>
+            <legend>Employee Details</legend>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Name</th>
+                        <th scope="col">Department</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>101</td>
+                        <td>Amit</td>
+                        <td>Engineering</td>
+                    </tr>
+
+                    <tr>
+                        <td>102</td>
+                        <td>Rahul</td>
+                        <td>HR</td>
+                    </tr>
+                </tbody>
+            </table>
+        </fieldset>
+
+    </main>
+
+    <footer>
+        <p>Copyright Information</p>
+    </footer>
+
+</body>
+
+</html>

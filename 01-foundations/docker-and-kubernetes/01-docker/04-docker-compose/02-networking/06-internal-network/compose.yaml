@@ -1,0 +1,10 @@
+name: compose-internal-network
+services:
+  app:
+    image: alpine:latest
+    command: ["sh", "-c", "sleep 3600"]
+    networks: [private-network]
+networks:
+  private-network:
+    driver: bridge
+    internal: true

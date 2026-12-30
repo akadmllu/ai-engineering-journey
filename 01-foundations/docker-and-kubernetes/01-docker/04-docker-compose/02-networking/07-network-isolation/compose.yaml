@@ -1,0 +1,15 @@
+name: compose-network-isolation
+services:
+  service-a:
+    image: alpine:latest
+    command: ["sh", "-c", "sleep 3600"]
+    networks: [network-a]
+  service-b:
+    image: alpine:latest
+    command: ["sh", "-c", "sleep 3600"]
+    networks: [network-b]
+networks:
+  network-a:
+    driver: bridge
+  network-b:
+    driver: bridge

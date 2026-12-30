@@ -1,0 +1,11 @@
+name: short-syntax-demo
+services:
+  app:
+    image: alpine
+    command: ["sh", "-c", "echo App started; sleep 3600"]
+    depends_on:
+      - database
+
+  database:
+    image: alpine
+    command: ["sh", "-c", "echo Database started; sleep 3600"]

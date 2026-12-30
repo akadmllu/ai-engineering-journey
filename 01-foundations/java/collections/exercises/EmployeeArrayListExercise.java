@@ -17,7 +17,7 @@ class Employee {
             return false;
         if (getClass() != obj.getClass())
             return false;
-        Employee other = (Employee) obj;
+        EmployeeDemo other = (EmployeeDemo) obj;
         if (id != other.id)
             return false;
         return true;
@@ -62,16 +62,16 @@ class Employee {
 
 public class EmployeeArrayListExercise {
     public static void main(String[] args) {
-        List<Employee> employees = new ArrayList<>();
+        List<EmployeeDemo> employees = new ArrayList<>();
 
-        employees.add(new Employee(1, "John Doe", "IT", 75000));
-        employees.add(new Employee(2, "Jane Smith", "Marketing", 65000));
-        employees.add(new Employee(3, "Alice Johnson", "Sales", 70000));
-        employees.add(new Employee(4, "Bob Brown", "IT", 80000));
-        employees.add(new Employee(5, "Charlie Davis", "HR", 60000));
-        employees.add(new Employee(6, "Diana Evans", "Finance", 72000));
-        employees.add(new Employee(7, "Frank Green", "IT", 78000));
-        employees.add(new Employee(8, "Grace Harris", "Marketing", 67000));
+        employees.add(new EmployeeDemo(1, "John Doe", "IT", 75000));
+        employees.add(new EmployeeDemo(2, "Jane Smith", "Marketing", 65000));
+        employees.add(new EmployeeDemo(3, "Alice Johnson", "Sales", 70000));
+        employees.add(new EmployeeDemo(4, "Bob Brown", "IT", 80000));
+        employees.add(new EmployeeDemo(5, "Charlie Davis", "HR", 60000));
+        employees.add(new EmployeeDemo(6, "Diana Evans", "Finance", 72000));
+        employees.add(new EmployeeDemo(7, "Frank Green", "IT", 78000));
+        employees.add(new EmployeeDemo(8, "Grace Harris", "Marketing", 67000));
 
         System.out.println("Employees in IT department:");
         employees.stream().filter(e -> e.getDepartment().equals("IT"))
@@ -82,11 +82,11 @@ public class EmployeeArrayListExercise {
                 .forEach(System.out::println);
 
         System.out.println("\nEmployees sorted by salary (descending):");
-        employees.stream().sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+        employees.stream().sorted(Comparator.comparingDouble(EmployeeDemo::getSalary).reversed())
                 .forEach(System.out::println);
 
         System.out.println("\nHighest salary employee:");
-        employees.stream().max(Comparator.comparingDouble(Employee::getSalary))
+        employees.stream().max(Comparator.comparingDouble(EmployeeDemo::getSalary))
                 .ifPresent(System.out::println);
 
         System.out.println("\nEmployees after removing those with salary less than 60000:");

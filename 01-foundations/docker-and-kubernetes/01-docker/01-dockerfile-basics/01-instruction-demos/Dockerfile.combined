@@ -1,0 +1,4 @@
+FROM alpine:latest
+
+ENTRYPOINT [ "echo", "Starting application with" ]
+CMD ["--server.port=8080"]

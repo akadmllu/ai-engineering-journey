@@ -1,0 +1,9 @@
+name: interpolation-demo
+
+services:
+  app:
+    image: alpine
+    environment:
+      APP_VERSION: ${APP_VERSION:-1.0}
+      DB_HOST: ${DB_HOST-mysql}
+    command: sh -c "env && sleep 3600"

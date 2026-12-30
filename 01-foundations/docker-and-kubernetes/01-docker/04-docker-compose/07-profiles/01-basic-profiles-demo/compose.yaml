@@ -1,0 +1,13 @@
+name: basic-profiles-demo
+services:
+  app:
+    image: alpine
+    command: ["sh", "-c", "echo Application started; sleep 3600"]
+  database:
+    image: alpine
+    command: ["sh", "-c", "echo Database started; sleep 3600"]
+  adminer:
+    image: alpine
+    command: ["sh", "-c", "echo Application started; sleep 3600"]
+    profiles:
+      - debug

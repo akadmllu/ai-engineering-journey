@@ -6,6 +6,7 @@ public class RemoveDuplicates {
         if (nums == null || nums.length == 0) {
             return 0;
         }
+
         int slow = 0;
         for (int fast = 1; fast < nums.length ; fast++) {
             if(nums[slow] != nums[fast]) {
@@ -13,8 +14,10 @@ public class RemoveDuplicates {
                 nums[slow] = nums[fast];
             }
         }
+        
         return slow + 1;
     }
+
     public static void main(String[] args) {
         int[] nums = {1, 1, 1, 2, 2, 3};
         int uniqueIndex = removeDuplicates(nums);        

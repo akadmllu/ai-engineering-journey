@@ -1,0 +1,17 @@
+name: external-volume-demo
+
+services:
+  writer:
+    image: alpine
+    command: sh -c "echo 'Data from external volume' > /shared/message.txt && sleep 3600"
+    volumes:
+      - shared-external-data:/shared
+  reader:
+    image: alpine
+    command: sleep 3600
+    volumes:
+      - shared-external-data:/shared
+
+volumes:
+  shared-external-data:
+    external: true
