@@ -36,5 +36,4 @@ public class Employee {
         this.email = email;
         this.department = department;
     }
-
 }

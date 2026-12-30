@@ -1,239 +1,171 @@
-# Spring Boot + MySQL + Kafka — Multi-Service Integration
+# Employee Management – Full-Stack Event-Driven Application
 
-## Project Objective
+A full-stack employee management application built using React, TypeScript, Spring Boot, MySQL and Apache Kafka.
 
-Build a production-oriented, event-driven Spring Boot application integrating MySQL and Apache Kafka using Docker.
+The project demonstrates backend engineering, frontend integration, event-driven architecture, transactional consistency, idempotent message processing and multi-container orchestration using Docker Compose.
 
-The project focuses on understanding distributed systems concepts through practical implementation, including reliable event publishing, transaction management, concurrency, failure recovery and idempotent message processing.
+## 1. Project Overview
 
-**Primary goal:** Build a project that demonstrates the engineering decisions and trade-offs expected from a Senior Backend Engineer.
+The application provides an employee management interface backed by Spring Boot REST APIs.
 
----
+Employee data is persisted in MySQL, while Apache Kafka enables asynchronous event communication.
 
-## Technology Stack
+The application also explores distributed systems engineering challenges such as:
 
-| Technology | Version / Purpose |
+- Database and message broker consistency.
+- Reliable event publication.
+- Duplicate message processing.
+- Concurrent event publishing.
+- Failure recovery.
+
+The complete application stack is orchestrated through a single Docker Compose configuration.
+
+## 2. Technology Stack
+
+| Technology | Purpose |
 |---|---|
-| Java | 21 |
-| Spring Boot | 4.2.1 |
-| Spring Data JPA | Persistence |
-| MySQL | 8.4 |
-| Apache Kafka | 4.4.0 |
-| Spring Kafka | Messaging integration |
-| Maven | Build management |
-| Docker | Containerization |
+| Java 21 | Backend programming |
+| Spring Boot 4.2.1 | Backend application framework |
+| Spring Data JPA | Database persistence |
+| Spring Kafka | Kafka integration |
+| Spring Web MVC | REST APIs |
+| Spring Validation | Request validation |
+| React 19 | Frontend UI |
+| TypeScript | Frontend development |
+| Vite | Frontend development server |
+| React Router | Frontend routing |
+| MySQL 8.4 | Relational database |
+| Apache Kafka 4.4.0 | Event messaging |
+| Maven | Backend build management |
+| Docker | Application containerization |
 | Docker Compose | Multi-container orchestration |
 
----
-
-# Learning Roadmap & Progress Tracker
-
-## Phase 1 — Spring Boot and MySQL Integration
-
-**Objective:** Establish the employee management application and integrate it with MySQL.
-
-| No. | Topic | Status |
-|---|---|---|
-| 1.1 | Spring Boot project setup | ✅ Completed |
-| 1.2 | Maven dependencies and configuration | ✅ Completed |
-| 1.3 | Employee JPA entity | ✅ Completed |
-| 1.4 | Spring Data JPA repository | ✅ Completed |
-| 1.5 | Request and response DTOs | ✅ Completed |
-| 1.6 | REST API — Create Employee | ✅ Completed |
-| 1.7 | REST API — Retrieve Employees | ✅ Completed |
-| 1.8 | MySQL integration | ✅ Completed |
-| 1.9 | Application validation and exception handling | 🔄 Review / enhancement |
-
-## Phase 2 — Apache Kafka Fundamentals and Integration
-
-**Objective:** Integrate Kafka with Spring Boot and understand producer-consumer communication.
-
-| No. | Topic | Status |
-|---|---|---|
-| 2.1 | Kafka architecture and broker fundamentals | 🔄 Practical integration completed; theory revision pending |
-| 2.2 | Topics and partitions | 🔄 Basic understanding; deeper study pending |
-| 2.3 | Kafka producer | ✅ Implemented |
-| 2.4 | Kafka consumer | ✅ Implemented |
-| 2.5 | KafkaTemplate | ✅ Implemented |
-| 2.6 | KafkaListener | ✅ Implemented |
-| 2.7 | Serialization and deserialization | ✅ Implemented |
-| 2.8 | Consumer groups | 🔄 Basic integration completed; deeper study pending |
-| 2.9 | Offset management | ⏳ Pending deeper study |
-| 2.10 | Producer acknowledgement and delivery semantics | 🔄 In progress |
-| 2.11 | Producer idempotence | 🔄 Configuration encountered; theory and testing pending |
-
-## Phase 3 — Transactional Outbox Pattern
-
-**Objective:** Solve the dual-write problem and implement reliable event publication.
-
-**Current progress:** Core Outbox flow is implemented and has successfully published events. Claim tokens, conditional status updates, per-event status handling and basic retry counting are present. Production-grade retry policy, permanent failure handling, lease recovery and stale-worker tests remain.
-
-| No. | Topic | Status |
-|---|---|---|
-| 3.1 | Understanding the dual-write problem | ✅ Completed |
-| 3.2 | Transactional Outbox architecture | ✅ Completed |
-| 3.3 | OutboxEvent entity | ✅ Implemented |
-| 3.4 | Outbox status enum | ✅ Implemented |
-| 3.5 | Outbox repository | ✅ Implemented |
-| 3.6 | Transactional employee + Outbox persistence | ✅ Implemented and tested |
-| 3.7 | JSON event serialization | ✅ Implemented and tested |
-| 3.8 | Scheduled Outbox polling | ✅ Implemented |
-| 3.9 | Event claiming using FOR UPDATE SKIP LOCKED | ✅ Implemented |
-| 3.10 | Publisher identity and claim tokens | ✅ Implemented; concept understood |
-| 3.11 | Kafka acknowledgement handling | ✅ Implemented; failure-window testing pending |
-| 3.12 | Individual event status updates | ✅ Implemented; failure-window testing pending |
-| 3.13 | Retry handling and retry count | 🔄 Basic retry and counter implemented; policy/testing pending |
-| 3.14 | Exponential backoff and jitter | ⏳ Pending |
-| 3.15 | Maximum retry attempts | ⏳ Pending |
-| 3.16 | Failed / dead event handling | ⏳ Pending |
-| 3.17 | Lease expiry and crash recovery | 🔄 Lease implementation present; recovery testing pending |
-| 3.18 | Stale publisher protection | 🔄 Conditional claim-token updates implemented; stale-worker test pending |
-| 3.19 | Outbox cleanup and retention strategy | ⏳ Pending |
-
-## Phase 4 — Idempotent Consumer
-
-**Objective:** Prevent duplicate business processing when Kafka delivers the same event multiple times.
-
-**Current progress:** Core implementation is in place. A first delivery and replay of the same event ID were verified; `processed_events` and `employee_event_audit` each retained exactly one row. The next practical exercise is to force an exception after the idempotency insert and verify transaction rollback.
-
-| No. | Topic | Status |
-|---|---|---|
-| 4.1 | At-least-once delivery semantics | ✅ Concept understood |
-| 4.2 | Understanding duplicate message scenarios | ✅ Concept understood |
-| 4.3 | Designing event ID-based deduplication | ✅ Concept understood |
-| 4.4 | ProcessedEvent entity | ✅ Implemented |
-| 4.5 | ProcessedEvent repository | ✅ Implemented (`INSERT IGNORE`) |
-| 4.6 | Unique event ID constraint | ✅ Implemented through event ID primary key / database uniqueness |
-| 4.7 | Transactional consumer processing | ✅ Implemented with `@Transactional` service method |
-| 4.8 | Atomic business operation + processed event persistence | ✅ Implemented; rollback failure test pending |
-| 4.9 | Kafka offset and DB transaction coordination | 🔄 At-least-once/redelivery behaviour discussed; configuration and failure testing pending |
-| 4.10 | Duplicate delivery testing | ✅ Verified by replaying same event; both DB counts remained 1 |
-| 4.11 | Consumer crash recovery testing | ⏳ Pending |
-
-## Phase 5 — Concurrency and Failure Handling
-
-**Objective:** Verify application behaviour under concurrent processing and infrastructure failures.
-
-| No. | Topic | Status |
-|---|---|---|
-| 5.1 | Multiple publisher instances | ⏳ Pending |
-| 5.2 | Concurrent row claiming | 🔄 Basic implementation; testing pending |
-| 5.3 | SKIP LOCKED behaviour | 🔄 Query implemented; concurrent behaviour testing pending |
-| 5.4 | Publisher crash after claiming | ⏳ Pending |
-| 5.5 | Publisher crash after Kafka acknowledgement | ⏳ Pending |
-| 5.6 | Kafka broker unavailable | ⏳ Pending |
-| 5.7 | Database unavailable | ⏳ Pending |
-| 5.8 | Partial batch failure | 🔄 Design understood; runtime testing pending |
-| 5.9 | Malformed / poison events | ⏳ Pending |
-| 5.10 | Consumer crash and redelivery | ⏳ Pending |
-| 5.11 | Concurrent duplicate consumer processing | ⏳ Pending |
-
-## Phase 6 — Observability and Production Readiness
-
-**Objective:** Make the application observable, configurable and operationally reliable.
-
-| No. | Topic | Status |
-|---|---|---|
-| 6.1 | Spring Boot Actuator | ⏳ Pending |
-| 6.2 | Application health checks | ⏳ Pending |
-| 6.3 | Kafka connectivity monitoring | ⏳ Pending |
-| 6.4 | Structured logging | ⏳ Pending |
-| 6.5 | Event ID-based log correlation | ⏳ Pending |
-| 6.6 | Pending Outbox metrics | ⏳ Pending |
-| 6.7 | Failed event metrics | ⏳ Pending |
-| 6.8 | Retry metrics | ⏳ Pending |
-| 6.9 | Environment-based configuration | 🔄 Basic configuration exists; review pending |
-| 6.10 | Database indexing and query optimization | 🔄 Initial index implemented; review pending |
-| 6.11 | Graceful shutdown | ⏳ Pending |
-| 6.12 | Integration testing | ⏳ Pending |
-
-## Phase 7 — Docker Compose Integration
-
-**Objective:** Run the complete application and infrastructure in containers.
-
-| No. | Topic | Status |
-|---|---|---|
-| 7.1 | Spring Boot Dockerfile | ⏳ Pending |
-| 7.2 | Multi-stage Docker build | ⏳ Pending |
-| 7.3 | Non-root application container | ⏳ Pending |
-| 7.4 | Docker Compose application service | ⏳ Pending |
-| 7.5 | MySQL service configuration | 🔄 Existing infrastructure configured |
-| 7.6 | Kafka service configuration | 🔄 Existing infrastructure configured |
-| 7.7 | Internal Docker networking | 🔄 Basic networking configured |
-| 7.8 | Environment variable configuration | ⏳ Pending |
-| 7.9 | Health checks | 🔄 Infrastructure basics covered; final integration pending |
-| 7.10 | Service dependency management | ⏳ Pending |
-| 7.11 | Persistent database volumes | 🔄 Existing volume configured |
-| 7.12 | Graceful container shutdown | ⏳ Pending |
-| 7.13 | Complete multi-service integration testing | ⏳ Pending |
-
-## Phase 8 — Final Validation and Interview Preparation
-
-**Objective:** Validate the complete implementation and prepare to explain architectural decisions.
-
-| No. | Topic | Status |
-|---|---|---|
-| 8.1 | End-to-end employee creation flow | ⏳ Pending |
-| 8.2 | End-to-end event publication | ⏳ Pending |
-| 8.3 | End-to-end idempotent consumption | ⏳ Pending |
-| 8.4 | Failure recovery demonstration | ⏳ Pending |
-| 8.5 | Concurrent publisher demonstration | ⏳ Pending |
-| 8.6 | Architecture documentation | 🔄 In progress |
-| 8.7 | Architecture and sequence diagrams | ⏳ Pending |
-| 8.8 | Trade-off analysis | ⏳ Pending |
-| 8.9 | Senior-level Kafka interview questions | ⏳ Pending |
-| 8.10 | Transactional Outbox design interview | ⏳ Pending |
-| 8.11 | Project walkthrough and mock interview | ⏳ Pending |
-
----
-
-# Current Project Architecture
+## 3. System Architecture
 
 ```text
-Client
-  |
-  v
-EmployeeController
-  |
-  v
-EmployeeService (@Transactional)
-  |
-  +------> Employee Table
-  |
-  +------> Outbox Events Table
-                 |
-                 v
-          OutboxClaimService
-                 |
-                 v
-            OutboxPublisher
-                 |
-                 v
-        EmployeeEventProducer
-                 |
-                 v
-             Kafka Broker
-                 |
-                 v
-        EmployeeEventConsumer
-                 |
-                 v
-         Idempotent Processing
-                 |
-                 v
-       EmployeeEventProcessingService
-          (@Transactional)
-                 |
-          +------+------+
-          |             |
-          v             v
-   processed_events  employee_event_audit
-   (deduplication)   (business side effect)
+                    USER
+                     |
+                     v
+              React Frontend
+              (TypeScript)
+                     |
+                     | REST API
+                     v
+             Spring Boot Backend
+              (Employee Service)
+                     |
+             +-------+-------+
+             |               |
+             v               v
+          MySQL          Outbox Events
+                             |
+                             v
+                       Outbox Publisher
+                             |
+                             v
+                       Kafka Producer
+                             |
+                             v
+                       Kafka Broker
+                             |
+                             v
+                       Kafka Consumer
+                             |
+                             v
+                    Idempotent Processing
+                             |
+                             v
+                  Employee Event Processing
+                             |
+                      +------+------+
+                      |             |
+                      v             v
+               processed_events  employee_event_audit
 ```
 
----
+### Docker Compose Services
 
-# Project Directory Structure
+The application consists of four primary services:
+
+| Service | Container | Purpose |
+|---|---|---|
+| frontend | employee-frontend | React application |
+| employee-service | employee-service | Spring Boot REST backend |
+| mysql | employee-mysql | Database |
+| kafka | employee-kafka | Event messaging |
+
+## 4. Key Engineering Implementations
+
+### 4.1 Full-Stack Integration
+
+**React Frontend**
+
+- Employee management interface.
+- Employee creation form.
+- Employee listing.
+- Reusable React components.
+- TypeScript-based API and entity models.
+- Frontend service layer for backend communication.
+
+**Spring Boot Backend**
+
+- Employee REST APIs.
+- Service and repository layers.
+- DTO-based request and response handling.
+- Database persistence.
+- CORS configuration.
+- Global exception handling.
+
+### 4.2 Transactional Outbox Pattern
+
+The Transactional Outbox pattern addresses the dual-write problem.
+
+Implementation includes:
+
+- Employee and Outbox event persistence within the same database transaction.
+- Scheduled Outbox polling.
+- Event claiming using `FOR UPDATE SKIP LOCKED`.
+- Publisher identity and claim tokens.
+- Kafka acknowledgement handling.
+- Conditional event status updates.
+- Basic retry counting.
+
+Advanced retry policies, permanent failure handling and systematic recovery testing remain ongoing.
+
+### 4.3 Idempotent Consumer
+
+The consumer implements event-ID-based deduplication.
+
+Implementation includes:
+
+- Processed event tracking.
+- Unique event ID constraint.
+- Transactional consumer processing.
+- Duplicate event detection.
+- Employee event audit persistence.
+
+Duplicate event replay has been verified, with only one processed-event record and one audit record retained.
+
+Transaction rollback and consumer crash-recovery tests remain pending.
+
+### 4.4 Docker Compose Integration
+
+All four services are orchestrated through one Compose configuration.
+
+Implemented infrastructure includes:
+
+- Separate frontend and backend containers.
+- MySQL and Kafka containers.
+- Internal Docker networking.
+- Environment-based service configuration.
+- Persistent MySQL and Kafka volumes.
+- MySQL health checks.
+- Kafka health checks.
+- Service dependency management.
+
+The frontend currently uses the Vite development server inside its container.
+
+## 5. Project Directory Structure
 
 ```text
 09-multi-service-integration/
@@ -241,10 +173,27 @@ EmployeeService (@Transactional)
 ├── README.md
 ├── compose.yaml
 │
+├── mysql/
+│
+├── employee-frontend/
+│   ├── Dockerfile
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── vite.config.ts
+│   └── src/
+│       ├── components/
+│       │   ├── employees/
+│       │   └── layout/
+│       ├── pages/
+│       ├── services/
+│       ├── types/
+│       ├── App.tsx
+│       ├── App.css
+│       └── main.tsx
+│
 └── employee-service/
-    ├── pom.xml
     ├── Dockerfile
-    │
+    ├── pom.xml
     └── src/
         └── main/
             ├── java/
@@ -255,6 +204,7 @@ EmployeeService (@Transactional)
             │       ├── dto/
             │       ├── entity/
             │       ├── event/
+            │       ├── exception/
             │       ├── producer/
             │       ├── repository/
             │       └── service/
@@ -263,68 +213,114 @@ EmployeeService (@Transactional)
                 └── application.yml
 ```
 
----
+## 6. Running the Application
 
-# Current Progress Snapshot
+### Prerequisites
 
-| Area | Status |
+- Docker Desktop
+- Docker Compose
+
+### Start the complete application
+
+Navigate to the project root:
+
+```powershell
+cd 09-multi-service-integration
+```
+
+Start all services:
+
+```powershell
+docker compose up --build -d
+```
+
+Check container status:
+
+```powershell
+docker compose ps
+```
+
+View application logs:
+
+```powershell
+docker compose logs -f
+```
+
+View individual service logs:
+
+```powershell
+docker compose logs -f employee-service
+docker compose logs -f frontend
+docker compose logs -f mysql
+docker compose logs -f kafka
+```
+
+### Application endpoints
+
+| Component | URL |
 |---|---|
-| Spring Boot + MySQL CRUD foundation | Core implementation completed; validation/exception-handling review remains |
-| Kafka producer/consumer integration | Implemented and running; deeper Kafka theory and offset semantics remain |
-| Transactional Outbox | Core implementation and successful publishing verified; resilience tests and production retry policy remain |
-| Idempotent consumer | Core implementation verified; duplicate replay confirmed to create only one processed-event row and one audit row |
-| Consumer transaction rollback | Next test; temporary exception has been planned but not yet executed |
-| Concurrency/failure handling | Partially implemented/designed; systematic runtime tests remain |
-| Observability and production readiness | Not started beyond basic logging/configuration |
-| Full Docker Compose application deployment | Infrastructure exists; app container and full integration remain |
+| React Frontend | http://localhost:5173 |
+| Spring Boot Backend | http://localhost:8080 |
+| MySQL | localhost:3306 |
+| Kafka External Listener | localhost:9094 |
 
-**Important:** Implementation progress is not the same as interview-track completion. Kafka, Microservices and distributed-systems theory still need dedicated revision and assessment in their respective learning tracks.
+### Stop the application
 
----
+```powershell
+docker compose down
+```
 
-# Progress Tracking Rules
+To remove persistent volumes as well:
 
-1. A topic is marked **Completed** only after implementation, testing and demonstrated understanding.
-2. Basic implementation does not automatically mean production readiness.
-3. Design understanding and practical implementation are tracked separately where appropriate.
-4. Failure scenarios must be tested before marking reliability topics complete.
-5. Previously completed topics will not be restarted unnecessarily.
-6. The README will be updated as we complete each phase.
+```powershell
+docker compose down -v
+```
 
----
+**Warning:** Removing volumes deletes persisted database and Kafka data.
 
-# Immediate Next Steps
+## 7. Implementation Status
 
-**Current phase: Phase 4 — Idempotent Consumer (failure testing)**
-
-| Priority | Task | Next action |
-|---|---|---|
-| 1 | Force an exception after inserting the processed-event ID | In progress |
-| 2 | Verify both consumer DB writes roll back together | Pending |
-| 3 | Verify redelivery can process the event again after rollback | Pending |
-| 4 | Review Kafka offset acknowledgement and retry behaviour | Pending |
-| 5 | Test consumer crash/redelivery behaviour | Pending |
-| 6 | Return to Outbox lease, stale-claim and broker-failure tests | Pending |
-
-**Current milestone:** Finish the consumer transaction rollback test, then continue the remaining reliability tests across the Outbox publisher and Kafka consumer.
-
-
-## Interview Preparation Checklist – Transactional Outbox & Kafka
-
-The following topics should be understood and explainable with practical examples from this project.
-
-| Interview topic | What you should be able to explain |
+| Component | Status |
 |---|---|
-| Dual-write problem | Why direct DB + Kafka writes are unsafe |
-| Transactional Outbox | How it guarantees durable event recording |
-| At-least-once delivery | Why duplicate messages are possible |
-| Idempotency | How duplicate business processing is prevented |
-| Row-level locking | How concurrent publishers claim different records |
-| Lease expiry | How crashed publishers are recovered |
-| Claim tokens | How stale workers are prevented from overwriting newer claims |
-| Retry strategy | How transient and permanent failures are handled |
-| Kafka offsets | How message acknowledgement and redelivery work |
-| Batch processing | How memory and database load are controlled |
-| Observability | How we identify stuck or failing events |
+| React frontend integration | Implemented |
+| Employee creation UI | Implemented |
+| Employee listing UI | Implemented |
+| Spring Boot REST APIs | Core implementation completed |
+| MySQL integration | Implemented |
+| Kafka producer and consumer | Implemented |
+| Transactional Outbox | Core implementation completed |
+| Idempotent consumer | Core implementation verified |
+| Frontend Docker container | Implemented |
+| Backend Docker container | Implemented |
+| Complete Docker Compose orchestration | Implemented |
+| Advanced failure recovery testing | Pending |
+| Observability enhancements | Pending |
+| Automated end-to-end testing | Pending |
+| Production deployment configuration | Future enhancement |
 
-**Completion criteria:** A topic is complete only when I can explain the concept, describe its implementation in this project, discuss failure scenarios, and answer related senior-level interview questions.
+## 8. Future Enhancements
+
+- Complete Outbox retry and recovery strategies.
+- Test concurrent publisher instances.
+- Complete consumer transaction rollback testing.
+- Add comprehensive frontend validation.
+- Improve frontend loading and error states.
+- Introduce authentication and authorization.
+- Add automated frontend and backend integration tests.
+- Improve application observability and monitoring.
+- Introduce production-oriented Docker configurations.
+- Document architectural decisions and failure scenarios.
+
+## 9. Engineering Objectives
+
+This project is intended to demonstrate practical engineering capabilities across:
+
+- Full-stack application development.
+- REST API design and integration.
+- Event-driven microservices.
+- Transactional consistency.
+- Idempotent message processing.
+- Concurrency and failure handling.
+- Containerization and orchestration.
+
+The focus is on understanding implementation details, architectural trade-offs and reliability considerations while progressively evolving the application into a more complete engineering portfolio project.

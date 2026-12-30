@@ -1,14 +1,30 @@
+name: workforce-management
 services:
+
+  # ==========================================
+  # MySQL Database
+  # ==========================================
   mysql:
     image: mysql:8.4
     container_name: employee-mysql
     environment:
-      MYSQL_ROOT_PASSWORD: root
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
       MYSQL_DATABASE: employee_db
     ports:
       - "3306:3306"
     volumes:
       - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+
+  # ==========================================
+  # Apache Kafka
+  # ==========================================
   kafka:
     image: apache/kafka:4.4.0
     container_name: employee-kafka
@@ -30,8 +46,69 @@ services:
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
       KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+
     volumes:
       - kafka-data:/var/lib/kafka/data
+
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-broker-api-versions.sh", "--bootstrap-server", "localhost:9092"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+      start_period: 30s
+
+    restart: unless-stopped
+
+  # ==========================================
+  # Spring Boot Employee Service
+  # ==========================================
+  employee-service:
+    build:
+      context: ./employee-service
+      dockerfile: Dockerfile
+    container_name: employee-service
+    ports:
+      - "8080:8080"
+
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USERNAME: root
+      DB_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root}
+      KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+
+    restart: unless-stopped
+
+  # ==========================================
+  # React Frontend
+  # ==========================================
+  frontend:
+    build:
+      context: ./employee-frontend
+      dockerfile: Dockerfile
+    container_name: employee-frontend
+    ports:
+      - "5173:5173"
+
+    volumes:
+      - ./employee-frontend:/app
+      - frontend-node-modules:/app/node_modules
+
+    depends_on:
+      - employee-service
+
+    restart: unless-stopped
+
+# ==========================================
+# Named Volumes
+# ==========================================
 volumes:
   mysql-data:
   kafka-data:
+  frontend-node-modules:
