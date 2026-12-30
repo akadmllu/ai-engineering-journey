@@ -49,3 +49,7 @@ coverage/
 
 # Build artifacts
 build/
+
+# Personal learning notes and revision documents
+*.doc
+*.docx
