@@ -35,7 +35,6 @@ Thumbs.db
 target/
 *.class
 .mvn/
-*.class
 
 # Anaconda local metadata
 anaconda_projects/db/
